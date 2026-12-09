@@ -58,6 +58,7 @@ The defender perspective focuses on detecting and investigating these activities
 - Created a new Linux user.
 - Assigned administrative privileges by adding the user to the `sudo` group.
 - Modified the user's AccountsService configuration to classify it as a system account (`SystemAccount=true`) to hide it from startup screen.
+
 ![Modification](screenshots/attacker-hiding-the-account-with-making-it-system.png)
 
 ### Phase 5 – Post-Compromise Verification
@@ -67,6 +68,7 @@ The defender perspective focuses on detecting and investigating these activities
 - Examined the account's classification and visibility through the graphical login environment.
 
 ## Defender Perspective – Wazuh SIEM
+
 ![Dashboard](screenshots/Wazuh-dashboard.png)
 
 The defender perspective focuses on identifying and investigating the attacker's activities.
@@ -89,6 +91,7 @@ The defender perspective focuses on identifying and investigating the attacker's
 ### Detection 3 – Account Creation
 
 ![Attacker Added](screenshots/useradd-attacker.png)
+
 ![Attacker Added2](screenshots/multiple-brute-force-attempts-in-short-period-followed-by-suspicious-account-creation.png)
 
 - Monitored user account creation activity.
