@@ -39,6 +39,9 @@ The defender perspective focuses on detecting and investigating these activities
 
 ### Phase 2 – SSH Brute Force
 
+![SSH Brute Force](screenshots/ssh-bruteforce.png)
+![SSH Brute Force](screenshots/Password-found.png)
+
 - Performed a controlled SSH brute-force simulation using Hydra.
 - Limited concurrent tasks using `-t 1`.
 - Successfully obtained SSH access using a controlled test account and password.
@@ -50,9 +53,12 @@ The defender perspective focuses on detecting and investigating these activities
 
 ### Phase 4 – Account Manipulation
 
+![Account Manipulation](screenshots/attacker-id-created.png)
+
 - Created a new Linux user.
 - Assigned administrative privileges by adding the user to the `sudo` group.
-- Modified the user's AccountsService configuration to classify it as a system account (`SystemAccount=true`).
+- Modified the user's AccountsService configuration to classify it as a system account (`SystemAccount=true`) to hide it from startup screen.
+![Modification](screenshots/attacker-hiding-the-account-with-making-it-system.png)
 
 ### Phase 5 – Post-Compromise Verification
 
@@ -61,10 +67,13 @@ The defender perspective focuses on detecting and investigating these activities
 - Examined the account's classification and visibility through the graphical login environment.
 
 ## Defender Perspective – Wazuh SIEM
+![Dashboard](screenshots/Wazuh-dashboard.png)
 
 The defender perspective focuses on identifying and investigating the attacker's activities.
 
 ### Detection 1 – SSH Brute Force
+
+![Failed Attempts](screenshots/authentication-attempts-failed.png)
 
 - Observed repeated failed SSH authentication attempts.
 - Investigated Wazuh security alerts.
@@ -72,10 +81,15 @@ The defender perspective focuses on identifying and investigating the attacker's
 
 ### Detection 2 – Successful Authentication
 
+![Succesful](screenshots/ssh-success-alert.png)
+
 - Verified successful SSH authentication.
 - Investigated the source IP and authentication events.
 
 ### Detection 3 – Account Creation
+
+![Attacker Added](screenshots/useradd-attacker.png)
+![Attacker Added2](screenshots/multiple-brute-force-attempts-in-short-period-followed-by-suspicious-account-creation.png)
 
 - Monitored user account creation activity.
 - Investigated alerts associated with the creation of a new Linux account.
@@ -83,14 +97,28 @@ The defender perspective focuses on identifying and investigating the attacker's
 ### Detection 4 – Privilege Assignment
 
 - Investigated changes in user group membership.
+
+![Attacker Gained root](screenshots/attacker-gained-root-privilege.png)
+
 - Verified sudo group assignment.
 - Examined relevant system logs and Wazuh alerts.
+
+![Attacker Executed Sudo](screenshots/attacker-executed-sudo.png)
 
 ### Detection 5 – Account Concealment Attempt
 
 - Investigated modifications to the AccountsService user configuration.
+
+![Attacker Hiding TheAccount](screenshots/attacker-hiding-the-account-with-making-it-system-on-WAZUH.png)
+  
 - Verified the `SystemAccount=true` setting.
 - Examined whether the account was classified as a system account.
+
+![Attacker Hid TheAccount](screenshots/attacker-hid-the-account-Wazuh.png)
+
+- Examined whether the account is still existent in the system
+
+![Attacker Check1](screenshots/attacker-on-passwd.png)
 
 ## Key Findings
 
